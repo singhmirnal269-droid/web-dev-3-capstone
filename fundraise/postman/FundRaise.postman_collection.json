@@ -1,0 +1,32 @@
+{
+  "info": { "name": "FundRaise API", "description": "MERN Capstone Project 26 — FundRaise API tests. Set accessToken and campaignId variables after login/campaign creation.", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [ { "key": "baseUrl", "value": "http://localhost:5000/api" }, { "key": "accessToken", "value": "" }, { "key": "campaignId", "value": "" } ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Auth", "item": [
+      { "name": "Register Creator", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw":"{\n  \"name\": \"Campaign Creator\",\n  \"email\": \"creator@example.com\",\n  \"password\": \"Password123\",\n  \"role\": \"creator\"\n}" }, "url": "{{baseUrl}}/auth/register" } },
+      { "name": "Register Supporter", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw":"{\n  \"name\": \"Campaign Supporter\",\n  \"email\": \"supporter@example.com\",\n  \"password\": \"Password123\",\n  \"role\": \"supporter\"\n}" }, "url": "{{baseUrl}}/auth/register" } },
+      { "name": "Login", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw":"{\"email\":\"creator@example.com\",\"password\":\"Password123\"}" }, "url": "{{baseUrl}}/auth/login" } },
+      { "name": "Refresh", "request": { "method": "POST", "url": "{{baseUrl}}/auth/refresh" } },
+      { "name": "Current User", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/auth/me" } },
+      { "name": "Logout", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/auth/logout" } }
+    ] },
+    { "name": "Campaigns", "item": [
+      { "name": "List Approved", "request": { "method": "GET", "url": "{{baseUrl}}/campaigns" } },
+      { "name": "Create Campaign (Creator)", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"title\": \"Help Build a Community Learning Space\",\n  \"description\": \"We are raising funds to create a safe community learning space with books, desks and digital learning resources for local students.\",\n  \"category\": \"Education\",\n  \"goal\": 50000,\n  \"deadline\": \"2027-06-30\",\n  \"imageUrl\": \"\"\n}"}, "url": "{{baseUrl}}/campaigns" } },
+      { "name": "My Campaigns", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/campaigns/mine" } },
+      { "name": "Campaign Detail", "request": { "method": "GET", "url": "{{baseUrl}}/campaigns/{{campaignId}}" } },
+      { "name": "Edit Campaign", "request": { "method": "PUT", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"goal\":60000}"}, "url": "{{baseUrl}}/campaigns/{{campaignId}}" } },
+      { "name": "Delete Campaign", "request": { "method": "DELETE", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/campaigns/{{campaignId}}" } }
+    ] },
+    { "name": "Pledges", "item": [
+      { "name": "Create Mock Pledge", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"amount\":500}"}, "url": "{{baseUrl}}/pledges/{{campaignId}}" } },
+      { "name": "My Pledges", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/pledges/mine" } }
+    ] },
+    { "name": "Admin", "item": [
+      { "name": "Pending Campaigns", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/campaigns/admin/pending" } },
+      { "name": "Approve Campaign", "request": { "method": "PATCH", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"decision\":\"approved\"}"}, "url": "{{baseUrl}}/campaigns/{{campaignId}}/review" } },
+      { "name": "Funding Statistics", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/campaigns/admin/stats" } }
+    ] }
+  ]
+}

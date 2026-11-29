@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { listCampaigns, myCampaigns, createCampaign, updateCampaign, deleteCampaign, adminCampaigns, reviewCampaign, fundingStats, getCampaign } from '../controllers/campaignController.js';
+import { protect, allowRoles } from '../middleware/auth.js';
+const r = Router();
+r.get('/', listCampaigns);
+r.get('/mine', protect, allowRoles('creator'), myCampaigns);
+r.get('/admin/pending', protect, allowRoles('admin'), adminCampaigns);
+r.get('/admin/stats', protect, allowRoles('admin'), fundingStats);
+r.post('/', protect, allowRoles('creator'), createCampaign);
+r.patch('/:id/review', protect, allowRoles('admin'), reviewCampaign);
+r.put('/:id', protect, allowRoles('creator'), updateCampaign);
+r.delete('/:id', protect, allowRoles('creator'), deleteCampaign);
+r.get('/:id', getCampaign);
+export default r;
